@@ -10,6 +10,7 @@ showMetadata = false
  - Philipp M. Albrecht
  - 34 years old in 2026
  - Programmer, creator and teacher
+ - I'm fluent in (Swiss) German, English, Portuguese and Spanish
  - IT System and Network Engineer @ [Gericke AG](https://www.gerickegroup.com/)
  - Owner and main engine of [PortUp GmbH](https://www.portup.ch/)
  - Focus on networking technologies (mostly [MikroTik](https://mikrotik.com/))
