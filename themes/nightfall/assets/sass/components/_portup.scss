@@ -1,0 +1,76 @@
+@import "../utils/variables";
+
+// Insert linking to PortUp, styled after portup.ch (light card, PortUp blue)
+$portupBlue: #005998;
+$portupBorder: #e5e5e5;
+$portupMuted: #737373;
+
+.portupInsert {
+  width: 100%;
+  max-width: 36rem;
+  margin: 2.5em auto 0;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+a.portupCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid $portupBorder;
+  border-radius: 16px;
+  text-decoration: none;
+  text-shadow: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba($portupBlue, 0.4);
+    box-shadow: 0 20px 40px -12px rgba($portupBlue, 0.35);
+    transform: translateY(-2px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $portupBlue;
+    outline-offset: 3px;
+  }
+
+  @media only screen and (min-width: $breakLarge) {
+    padding: 2.5rem 3rem;
+  }
+}
+
+.portupLogo {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+}
+
+.portupLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 1.25rem;
+  color: $portupBlue;
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  svg {
+    transition: transform 0.3s ease;
+  }
+}
+
+a.portupCard:hover .portupLink svg {
+  transform: translate(2px, -2px);
+}
+
+.portupText {
+  display: block;
+  margin-top: 1rem;
+  color: $portupMuted;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

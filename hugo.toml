@@ -19,6 +19,11 @@ user = "philipp"
 hostname = "uisa.ch"
 subtext1 = "more about my [projects](/projects)"
 subtext2 = "more [about me](/about)"
+  [params.portup]
+    url = "https://www.portup.ch/"
+    label = "portup.ch"
+    logo = "portup-logo.png"
+    text = "Visit my company's website to learn more about our IT services, network solutions and Certified MikroTik Training."
   [params.author]
     name = "Philipp M. Albrecht"  # Website and RSS feed author
     email = "info@uisa.ch"  # RSS feed email address

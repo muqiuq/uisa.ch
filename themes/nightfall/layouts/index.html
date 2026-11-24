@@ -31,6 +31,7 @@
                     {{ if isset .Site.Params "subtext2"}}
                     <p>{{ .Site.Params.subtext2 | markdownify}}</p>
                     {{ end }}
+                    {{ partial "portup.html" . }}
                 </div>
             </main>
         </div>
