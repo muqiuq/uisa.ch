@@ -1,0 +1,34 @@
+{{ define "title"}}
+{{ .Title }} | {{ .Site.Params.author.name }}
+{{ end }}
+
+{{ define "main" }}
+<div class="postWrapper projects">
+    <h1>{{ .Title }}</h1>
+
+    {{ with .Params.featured }}
+    <section class="featured" aria-label="Featured projects">
+        {{ range . }}
+        <article class="featuredCard">
+            <a class="featuredShot" href="{{ .url }}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+                <img src="{{ .image | relURL }}" alt="" width="1200" height="750" loading="lazy">
+            </a>
+            <div class="featuredBody">
+                <h2 class="featuredTitle">
+                    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
+                </h2>
+                <p class="featuredText">{{ .text }}</p>
+                {{ with .links }}{{ partial "pills.html" . }}{{ end }}
+            </div>
+        </article>
+        {{ end }}
+    </section>
+    {{ end }}
+
+    {{ with .Params.groups }}{{ partial "tile-groups.html" . }}{{ end }}
+
+    {{ with .Content }}
+    <div class="projectsMore">{{ . }}</div>
+    {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,16 @@
+{{- /* Sections with a title and either tiles (items) or chips (plain strings). */ -}}
+{{ range . }}
+<section class="group">
+    <h2 class="groupTitle">{{ .title }}</h2>
+    {{ with .items }}
+    <ul class="tiles">
+        {{ range . }}<li>{{ partial "tile.html" . }}</li>{{ end }}
+    </ul>
+    {{ end }}
+    {{ with .chips }}
+    <ul class="chips">
+        {{ range . }}<li>{{ . }}</li>{{ end }}
+    </ul>
+    {{ end }}
+</section>
+{{ end }}

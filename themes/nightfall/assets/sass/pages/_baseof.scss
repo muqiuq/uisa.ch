@@ -29,7 +29,8 @@
   height: 100%;
 
   @media only screen and (min-width: $breakLarge) {
-    width: $width;
+    // + the 20px side padding of the page wrappers, so content lines up with the header
+    width: $width + 40px;
   }
 
   @media screen and (max-width: $breakLarge) {

@@ -1,0 +1,49 @@
+{{ define "title"}}
+{{ .Title }} | {{ .Site.Params.author.name }}
+{{ end }}
+
+{{ define "main" }}
+<div class="postWrapper about">
+    <section class="aboutHero">
+        {{ with .Params.photo }}
+        <img class="aboutPhoto" src="{{ . | relURL }}" alt="Photo of {{ $.Params.name | default $.Site.Params.author.name }}" width="200" height="267">
+        {{ end }}
+        <div class="aboutIntro">
+            <h1>{{ .Params.name | default .Title }}</h1>
+            {{ with .Params.tagline }}<p class="aboutTagline">{{ . }}</p>{{ end }}
+            {{ with .Params.note }}<p class="aboutNote">{{ . }}</p>{{ end }}
+            {{ with .Params.links }}{{ partial "pills.html" . }}{{ end }}
+        </div>
+    </section>
+
+    {{ with .Params.rows }}
+    <div class="aboutRows">
+        {{ range . }}
+        <section class="group">
+            <h2 class="groupTitle">{{ .title }}</h2>
+            <div class="aboutValue">
+                {{ with .items }}
+                <ul>
+                    {{ range . }}
+                    <li>
+                        {{- if .url -}}
+                        <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .title }}</a>
+                        {{- else -}}
+                        <span class="aboutItem">{{ .title }}</span>
+                        {{- end -}}
+                        {{ with .text }}<span class="aboutSep">–</span>{{ . }}{{ end }}
+                    </li>
+                    {{ end }}
+                </ul>
+                {{ end }}
+                {{ with .list }}<p>{{ delimit . ", " }}</p>{{ end }}
+                {{ with .text }}<p>{{ . | markdownify }}</p>{{ end }}
+            </div>
+        </section>
+        {{ end }}
+    </div>
+    {{ end }}
+
+    {{ .Content }}
+</div>
+{{ end }}

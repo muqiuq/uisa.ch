@@ -1,0 +1,142 @@
+@import "../utils/variables";
+
+// Shared building blocks: titled sections, tiles, chips and pill links.
+
+.group {
+  margin-top: 2.5em;
+}
+
+h2.groupTitle {
+  margin: 0 0 0.9em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid $cardBorder;
+  color: $muted;
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// --- Tiles ----------------------------------------------------------------
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+  }
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3em;
+  width: 100%;
+  padding: 12px 14px;
+  background: $cardBg;
+  border: 1px solid $cardBorder;
+  border-radius: 10px;
+}
+
+a.tile {
+  text-shadow: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+
+  .tileName {
+    color: $link;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: rgba($link, 0.5);
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $link;
+    outline-offset: 2px;
+  }
+}
+
+.tileHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75em;
+}
+
+.tileName {
+  color: $white;
+  font-family: $fontHeader;
+  font-size: 0.95em;
+}
+
+.tileMeta {
+  color: $muted;
+  font-family: $fontCode;
+  font-size: 0.7em;
+  white-space: nowrap;
+}
+
+.tileText {
+  color: $white;
+  font-size: 0.9em;
+  line-height: 1.45;
+}
+
+// --- Chips ----------------------------------------------------------------
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.4em 0.9em;
+    background: $cardBg;
+    border: 1px solid $cardBorder;
+    border-radius: 999px;
+    font-size: 0.9em;
+  }
+}
+
+// --- Pill links -----------------------------------------------------------
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.35em 0.85em;
+    border: 1px solid rgba($link, 0.4);
+    border-radius: 999px;
+    font-family: $fontCode;
+    font-size: 0.85em;
+    text-shadow: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba($link, 0.12);
+      border-color: $link;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.tile {
+    transition: none;
+    transform: none !important;
+  }
+}

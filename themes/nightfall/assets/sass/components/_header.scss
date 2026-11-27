@@ -96,6 +96,13 @@
   top: 0;
 }
 
+// last nav link ends flush with the header (and the content below it)
+@media screen and (min-width: 769px) {
+  .headerLinks ul li:last-child {
+    margin-right: 0;
+  }
+}
+
 @media screen and (max-width: 768px) {
   .headerLinks {
     width: 100%;

@@ -1,0 +1,6 @@
+{{- /* Row of external link buttons. Each entry: label, url. */ -}}
+<div class="pills">
+    {{ range . }}
+    <a href="{{ .url }}" target="_blank" rel="noopener noreferrer">{{ .label }} {{ partial "icon-external.html" }}</a>
+    {{ end }}
+</div>

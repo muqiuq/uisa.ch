@@ -1,0 +1,18 @@
+{{- /* One tile. Fields: title, text, url (optional), meta (optional; defaults to the link's host). */ -}}
+{{- $hosts := dict "github.com" "GitHub" "gitlab.com" "GitLab" -}}
+{{- $meta := .meta -}}
+{{- if and .url (not $meta) -}}
+  {{- $host := strings.TrimPrefix "www." (urls.Parse .url).Host -}}
+  {{- $meta = index $hosts $host | default $host -}}
+{{- end -}}
+{{- if .url }}
+<a class="tile" href="{{ .url }}" target="_blank" rel="noopener noreferrer">
+{{- else }}
+<div class="tile">
+{{- end }}
+    <span class="tileHead">
+        <span class="tileName">{{ .title }}</span>
+        {{ with $meta }}<span class="tileMeta">{{ . }}</span>{{ end }}
+    </span>
+    {{ with .text }}<span class="tileText">{{ . }}</span>{{ end }}
+{{ if .url }}</a>{{ else }}</div>{{ end }}

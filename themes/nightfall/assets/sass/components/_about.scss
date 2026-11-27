@@ -1,0 +1,71 @@
+@import "../utils/variables";
+
+// About page: photo + intro on top, then titled sections (.group/.groupTitle
+// from _tiles.scss) with plain, easy-to-read lines instead of tiles.
+
+.aboutHero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 32px;
+  margin: 1.5em 0 0.5em;
+}
+
+.content img.aboutPhoto {
+  flex-shrink: 0;
+  width: 148px;
+  height: 148px;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border: 3px solid rgba($link, 0.35);
+  border-radius: 50%;
+}
+
+.aboutIntro {
+  flex: 1 1 320px;
+
+  h1 {
+    margin: 0 0 0.35em;
+  }
+}
+
+.aboutTagline {
+  margin: 0 0 0.3em;
+  font-size: 1.15em;
+  line-height: 1.5;
+}
+
+.aboutNote {
+  margin: 0 0 1.1em;
+  color: $muted;
+}
+
+// --- Section content --------------------------------------------------------
+
+.aboutValue {
+  font-size: 1.05em;
+  line-height: 1.7;
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    margin-top: 0.3em;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  a {
+    display: inline;
+  }
+}
+
+.aboutSep {
+  margin: 0 0.45em;
+  color: $muted;
+}
